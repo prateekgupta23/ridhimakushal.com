@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T23:05:35Z",
+  "title": "Design System: Therapy With Ridhima",
+  "extensions": {
+    "colorMeta": {
+      "moss": {
+        "role": "primary",
+        "displayName": "Deep Moss",
+        "canonical": "#3d5a3e",
+        "tonalRamp": [
+          "#1c2b1d",
+          "#2d4530",
+          "#3d5a3e",
+          "#5a7a5c",
+          "#8aab8c",
+          "#b8cbb9",
+          "#d6e2d6",
+          "#eef4ee"
+        ]
+      },
+      "moss-deep": {
+        "role": "primary",
+        "displayName": "Night Moss",
+        "canonical": "#2d4530",
+        "tonalRamp": [
+          "#141f15",
+          "#1f3022",
+          "#2d4530",
+          "#3d5a3e",
+          "#5a7a5c",
+          "#8aab8c",
+          "#b8cbb9",
+          "#e8f0e8"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Sage Mist",
+        "canonical": "#b8cbb9",
+        "tonalRamp": [
+          "#3d5a3e",
+          "#5a7a5c",
+          "#8aab8c",
+          "#a3bba5",
+          "#b8cbb9",
+          "#cadccb",
+          "#e8f0e8",
+          "#f3f8f3"
+        ]
+      },
+      "terracotta-deep": {
+        "role": "tertiary",
+        "displayName": "Clay Deep",
+        "canonical": "#9c4f33",
+        "tonalRamp": [
+          "#3b1d12",
+          "#5e2f1e",
+          "#7e3f28",
+          "#9c4f33",
+          "#c47a5a",
+          "#dba48e",
+          "#f1c9b8",
+          "#faebe3"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#f7f3ec",
+        "tonalRamp": [
+          "#1a1f1a",
+          "#3a3f3a",
+          "#56655a",
+          "#8a8f85",
+          "#c9c3b6",
+          "#e8dfd0",
+          "#f0e9de",
+          "#f7f3ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "FAQ questions, step names, area names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs at about 38rem measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav, captions."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and entrance motion."
+      },
+      {
+        "name": "hero-rise",
+        "value": "1s ease-out-expo, 0.1s stagger per line",
+        "purpose": "The one authored moment: hero headline lines rise into view."
+      },
+      {
+        "name": "reveal",
+        "value": "0.9s ease-out-expo, 18px rise",
+        "purpose": "Quiet scroll reveal for sections; disabled with reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-collapse",
+        "value": "62rem"
+      },
+      {
+        "name": "stack",
+        "value": "52rem"
+      },
+      {
+        "name": "narrow",
+        "value": "30rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on light grounds.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Reserve Your Intro Call</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.8rem 1.8rem;border-radius:100px;border:1.5px solid transparent;font:500 1rem/1.2 'Albert Sans',system-ui,sans-serif;text-decoration:none;transition:background-color .3s,transform .3s}.ds-btn-primary{background:#3d5a3e;color:#f7f3ec}.ds-btn-primary:hover{background:#2d4530;transform:translateY(-2px)}.ds-btn:focus-visible{outline:3px solid #c47a5a;outline-offset:3px}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The main action on moss grounds.",
+      "html": "<div style=\"background:#3d5a3e;padding:16px\"><a class=\"ds-btn ds-btn-light\" href=\"#\">Reserve Your Intro Call</a></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.8rem 1.8rem;border-radius:100px;font:500 1rem/1.2 'Albert Sans',system-ui,sans-serif;text-decoration:none;transition:background-color .3s,transform .3s}.ds-btn-light{background:#f7f3ec;color:#2d4530}.ds-btn-light:hover{background:#fff;transform:translateY(-2px)}.ds-btn:focus-visible{outline:3px solid #f7f3ec;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on moss grounds.",
+      "html": "<div style=\"background:#3d5a3e;padding:16px\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\">Meet Ridhima</a></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.1rem;padding:.8rem 1.8rem;border-radius:100px;font:500 1rem/1.2 'Albert Sans',system-ui,sans-serif;text-decoration:none;transition:background-color .3s}.ds-btn-ghost{border:1.5px solid currentColor;color:#f7f3ec}.ds-btn-ghost:hover{background:rgba(255,255,255,.1)}.ds-btn:focus-visible{outline:3px solid #f7f3ec;outline-offset:3px}"
+    },
+    {
+      "name": "Approach Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Names a therapeutic approach.",
+      "html": "<span class=\"ds-tag\">Narrative Therapy</span>",
+      "css": ".ds-tag{display:inline-block;font:400 .9rem 'Albert Sans',system-ui,sans-serif;padding:.35rem .95rem;border-radius:100px;background:#e8f0e8;color:#2d4530;border:1px solid rgba(61,90,62,.18)}"
+    },
+    {
+      "name": "FAQ Item",
+      "kind": "custom",
+      "description": "Native disclosure with a rotating chevron.",
+      "html": "<details class=\"ds-faq\" open><summary>How can I get started?</summary><p>The best way to start is by booking a free 15-minute intro call.</p></details>",
+      "css": ".ds-faq{border-top:1px solid rgba(61,90,62,.18);border-bottom:1px solid rgba(61,90,62,.18);background:#f0e9de;padding:0 8px;font-family:'Albert Sans',system-ui,sans-serif}.ds-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;font-family:'Young Serif',Georgia,serif;font-size:1.25rem;color:#3d5a3e}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary::after{content:'';width:.65rem;height:.65rem;border-right:2px solid #9c4f33;border-bottom:2px solid #9c4f33;transform:rotate(45deg);transition:transform .3s}.ds-faq[open] summary::after{transform:rotate(-135deg)}.ds-faq p{padding:0 0 1.2rem;color:#3a3f3a;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Conversation",
+    "overview": "The site speaks the way Ridhima does in a first session: unhurried, one thought at a time, never raising its voice. Large moss fields hold the page the way a quiet room holds a talk. Serif headlines carry the human voice, a plain sans carries the explaining, and a single terracotta note marks the one thing the visitor might do next.",
+    "keyCharacteristics": [
+      "Moss and sage fields carry whole regions; terracotta appears only as a small accent word or a focus ring.",
+      "One call to action, same words and same shape everywhere: \"Reserve Your Intro Call\".",
+      "Flat and tonal: depth comes from color fields and hairlines, never shadows.",
+      "Mobile first, since anxious visitors often read on a phone."
+    ],
+    "rules": [
+      {
+        "name": "The One Warm Note Rule",
+        "body": "Terracotta is a note, not a field. It lives in one accent word per heading, a chevron, or a focus ring. It never fills a section.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Gray Rule",
+        "body": "Secondary text on moss is tinted from sage or cream, never neutral gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Serif Voice Rule",
+        "body": "Quotes, headings and questions are serif; instructions and explanation are sans. Never mix them within one sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Halo Rule",
+        "body": "No drop shadows, glows or glass panels as decoration. If something needs to stand apart, change its ground or give it a hairline.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep one primary action with identical wording: \"Reserve Your Intro Call\".",
+      "Do let moss fields carry whole sections and keep terracotta to one accent word or detail.",
+      "Do keep body text at 4.5:1 contrast or better and test accent colors on their actual ground.",
+      "Do keep motion to the hero rise and 0.9s fades, and honor reduced motion.",
+      "Do use the existing copy, testimonials and logo exactly as supplied."
+    ],
+    "donts": [
+      "Don't add shadows, glows, glass panels, gradient text or sparkle.",
+      "Don't fill a section with terracotta or use it for text on light grounds.",
+      "Don't add urgency, countdowns, stock hands, pebbles or silhouettes.",
+      "Don't use emoji or unicode glyphs as icons; use authored SVG in one stroke weight.",
+      "Don't invent testimonials, credentials or ratings."
+    ]
+  }
+}

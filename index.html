@@ -3,1128 +3,573 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Therapy With Ridhima — Ridhima Kushal</title>
+<title>Therapy With Ridhima | Ridhima Kushal</title>
 <meta name="description" content="Online therapy for anxiety, self-worth, grief, burnout & relationships. Start with a free intro call today.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#3d5a3e">
+<link rel="preload" href="assets/fonts/young-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/young-serif-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Young Serif"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("assets/fonts/young-serif-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("assets/fonts/albert-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Albert Sans"; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url("assets/fonts/albert-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
+  /* brand palette (unchanged) */
   --moss: #3d5a3e;
   --moss-mid: #5a7a5c;
   --moss-light: #8aab8c;
   --sage: #b8cbb9;
   --sage-pale: #e8f0e8;
   --terracotta: #c47a5a;
-  --terracotta-light: #dba48e;
+  --terracotta-light: #f1c9b8;
   --cream: #f7f3ec;
   --warm: #f0e9de;
   --parchment: #e8dfd0;
   --ink: #1a1f1a;
   --ink-soft: #3a3f3a;
-  --ink-muted: #7a8a7a;
-  --border: rgba(61,90,62,0.15);
-  --gold: #c4a96a;
+  /* derived for AA contrast */
+  --moss-deep: #2d4530;
+  --terracotta-deep: #9c4f33;
+  --ink-muted: #56655a;
+  --border: rgba(61,90,62,0.18);
+
+  --serif: "Young Serif", Georgia, "Times New Roman", serif;
+  --sans: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(1.25rem, 5vw, 4rem);
+  --max: 76rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: 'Jost', sans-serif;
-  font-weight: 300;
-  background: var(--cream);
-  color: var(--ink);
-  overflow-x: hidden;
-  cursor: none;
+  font-family: var(--sans); font-weight: 400; font-size: 1.0625rem; line-height: 1.7;
+  background: var(--cream); color: var(--ink); overflow-x: hidden;
 }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: var(--terracotta-light); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 3px; border-radius: 4px; }
+.on-moss :focus-visible { outline-color: var(--cream); }
+.skip { position: absolute; left: 1rem; top: -4rem; background: var(--cream); color: var(--moss); padding: .6rem 1rem; z-index: 200; border-radius: 6px; }
+.skip:focus { top: 1rem; }
 
-/* ─── CUSTOM CURSOR ─── */
-.cursor {
-  position: fixed; width: 12px; height: 12px;
-  background: var(--terracotta); border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%);
-  transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-  mix-blend-mode: multiply;
-}
-.cursor-ring {
-  position: fixed; width: 36px; height: 36px;
-  border: 1.5px solid var(--terracotta);
-  border-radius: 50%; pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), width 0.4s, height 0.4s, opacity 0.3s;
-  opacity: 0.6;
-}
-.cursor.hover { width: 6px; height: 6px; }
-.cursor-ring.hover { width: 56px; height: 56px; opacity: 0.3; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.25rem); color: var(--moss); }
+h2 em { font-style: normal; color: var(--terracotta-deep); }
+p { text-wrap: pretty; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.section { padding: clamp(4.5rem, 9vw, 8rem) 0; }
+.lede { max-width: 38rem; color: var(--ink-soft); }
 
-/* ─── GRAIN OVERLAY ─── */
-.grain {
-  position: fixed; inset: 0; z-index: 9997; pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 200px;
-  animation: grain-anim 0.5s steps(1) infinite;
+/* ─── buttons ─── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.1rem; padding: .8rem 1.8rem; border-radius: 100px; border: 1.5px solid transparent;
+  font: 500 1rem/1.2 var(--sans); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
 }
-@keyframes grain-anim {
-  0%,100%{background-position:0 0} 10%{background-position:-5% -10%} 20%{background-position:-15% 5%}
-  30%{background-position:7% -25%} 40%{background-position:-5% 25%} 50%{background-position:-15% 10%}
-  60%{background-position:15% 0%} 70%{background-position:0 15%} 80%{background-position:3% 35%} 90%{background-position:-10% 10%}
-}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--moss); color: var(--cream); }
+.btn-primary:hover { background: var(--moss-deep); }
+.btn-light { background: var(--cream); color: var(--moss-deep); }
+.btn-light:hover { background: #fff; }
+.btn-ghost { border-color: currentColor; color: inherit; }
+.btn-ghost:hover { background: rgba(255,255,255,.1); }
+.btn-ghost-dark { border-color: var(--moss); color: var(--moss); }
+.btn-ghost-dark:hover { background: var(--sage-pale); }
 
-/* ─── NAV ─── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.2rem 5vw;
-  transition: all 0.5s ease;
-}
-nav.scrolled {
-  background: rgba(247,243,236,0.92);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 2px 40px rgba(61,90,62,0.06);
-}
-.nav-logo { display: flex; align-items: center; text-decoration: none; }
-.nav-logo img { height: 38px; width: auto; }
-.nav-links { display: flex; gap: 2.8rem; list-style: none; }
-.nav-links a {
-  font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--ink-soft); text-decoration: none; position: relative;
-  transition: color 0.3s;
-}
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px;
-  background: var(--terracotta); transition: width 0.3s ease;
-}
-.nav-links a:hover { color: var(--terracotta); }
-.nav-links a:hover::after { width: 100%; }
-.nav-cta {
-  font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 0.7rem 1.8rem; background: var(--moss); color: white;
-  text-decoration: none; border-radius: 100px; font-weight: 400;
-  transition: all 0.3s; position: relative; overflow: hidden;
-}
-.nav-cta::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--terracotta); transform: translateX(-101%);
-  transition: transform 0.4s cubic-bezier(0.77,0,0.18,1);
-}
-.nav-cta span { position: relative; z-index: 1; }
-.nav-cta:hover::before { transform: translateX(0); }
-.hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: none; padding: 4px; }
-.hamburger span { width: 22px; height: 1.5px; background: var(--ink); display: block; transition: all 0.3s; }
-.mobile-menu {
-  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: var(--moss); z-index: 99; flex-direction: column;
-  align-items: center; justify-content: center; gap: 2rem;
-}
-.mobile-menu.open { display: flex; }
-.mobile-menu a {
-  font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-style: italic;
-  color: white; text-decoration: none; opacity: 0.85; transition: opacity 0.2s;
-}
-.mobile-menu a:hover { opacity: 1; }
-.mobile-menu .close-btn {
-  position: absolute; top: 1.5rem; right: 5vw; font-size: 1.5rem;
-  color: white; opacity: 0.7; cursor: none;
-}
+/* ─── nav ─── */
+.nav { position: sticky; top: 0; z-index: 100; background: rgba(247,243,236,.96); border-bottom: 1px solid var(--border); }
+@supports (backdrop-filter: blur(10px)) { .nav { background: rgba(247,243,236,.88); backdrop-filter: blur(14px); } }
+.nav-inner { max-width: var(--max); margin: 0 auto; padding: .7rem var(--pad); display: flex; align-items: center; gap: 2rem; }
+.nav-logo img { height: 40px; width: auto; }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; margin-left: auto; }
+.nav-links a { font-size: .95rem; text-decoration: none; color: var(--ink-soft); padding: .5rem 0; border-bottom: 1.5px solid transparent; transition: border-color .25s, color .25s; }
+.nav-links a:hover { color: var(--moss); border-color: var(--terracotta); }
+.nav .btn { min-height: 2.6rem; padding: .55rem 1.3rem; font-size: .95rem; }
+.menu-btn { display: none; margin-left: auto; background: none; border: 0; width: 2.75rem; height: 2.75rem; border-radius: 8px; color: var(--ink); cursor: pointer; }
+.menu-btn span { display: block; width: 22px; height: 2px; background: currentColor; margin: 5px auto; transition: transform .3s var(--ease), opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.mobile-menu { display: none; padding: .5rem var(--pad) 1.5rem; border-top: 1px solid var(--border); }
+.mobile-menu.open { display: block; }
+.mobile-menu a:not(.btn) { display: block; padding: .9rem 0; font-family: var(--serif); font-size: 1.5rem; color: var(--moss); text-decoration: none; border-bottom: 1px solid var(--border); }
+.mobile-menu .btn { margin-top: 1.25rem; width: 100%; }
 
-/* ─── HERO ─── */
-.hero {
-  min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
-  align-items: center; padding: 100px 5vw 0; gap: 3rem;
-  position: relative; overflow: hidden;
+/* ─── hero ─── */
+.hero { background: var(--moss); color: var(--cream); position: relative; overflow: hidden; }
+.hero::before { /* soft light pooling behind the portrait */
+  content: ""; position: absolute; right: -10%; top: -20%; width: 60vw; height: 60vw; max-width: 56rem; max-height: 56rem;
+  background: radial-gradient(closest-side, rgba(138,171,140,.34), rgba(138,171,140,0)); pointer-events: none;
 }
+.hero-grid { position: relative; max-width: var(--max); margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad) clamp(3rem, 6vw, 5.5rem);
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .75fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.hero-meta { font-size: 1rem; color: #cadccb; margin-bottom: 1.6rem; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 1.06; letter-spacing: -0.02em; color: var(--cream); }
+.hero h1 .line { display: block; white-space: nowrap; overflow: hidden; padding-bottom: .08em; }
+.hero h1 .line > span { display: block; }
+.hero h1 em { font-style: normal; color: var(--terracotta-light); }
+.hero-sub { margin-top: 1.8rem; max-width: 30rem; font-size: 1.2rem; line-height: 1.6; color: #e6efe6; }
+.hero-actions { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; }
+.hero-note { margin-top: 1.1rem; font-size: .95rem; color: #cadccb; }
+.portrait { position: relative; justify-self: center; width: min(100%, 25rem); }
+.portrait-frame { aspect-ratio: 4 / 5; border-radius: 999px 999px 1.5rem 1.5rem; overflow: hidden; background: var(--moss-mid); }
+.portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.portrait::after { content: ""; position: absolute; inset: -.9rem -.9rem auto auto; width: 38%; aspect-ratio: 1; border: 1.5px solid var(--terracotta-light); border-radius: 50%; pointer-events: none; opacity: .7; }
+.portrait-cap { margin-top: 1rem; font-size: .95rem; color: #cadccb; text-align: center; }
+.portrait-cap strong { color: var(--cream); font-weight: 500; }
 
-/* Animated botanical background */
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-}
-.hero-bg svg { position: absolute; }
+/* ─── areas ─── */
+.areas { background: var(--sage-pale); }
+.areas-head { max-width: 40rem; }
+.areas-head .lede { margin-top: 1.1rem; font-style: italic; }
+.areas-list { list-style: none; margin-top: clamp(2.5rem, 5vw, 4rem); columns: 2; column-gap: clamp(2rem, 6vw, 6rem); border-top: 1px solid var(--border); }
+.areas-list li { break-inside: avoid; border-bottom: 1px solid var(--border); padding: 1rem 0; font-family: var(--serif); font-size: clamp(1.25rem, 2.3vw, 1.7rem); color: var(--moss); line-height: 1.25; }
+.areas-note { margin-top: 2.5rem; max-width: 46rem; padding: 1.5rem 1.75rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--cream); color: var(--ink-soft); }
 
-/* Parallax layers */
-.parallax-slow { will-change: transform; }
-.parallax-mid { will-change: transform; }
-.parallax-fast { will-change: transform; }
+/* ─── about ─── */
+.about-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+.about-photo { position: sticky; top: 6rem; }
+.about-photo .frame { aspect-ratio: 4 / 5; border-radius: 1.5rem; overflow: hidden; background: var(--parchment); }
+.about-photo img { width: 100%; height: 100%; object-fit: cover; }
+.about-quote { margin-top: 1.5rem; font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.4; color: var(--moss); }
+.about-text h2 { margin-bottom: 1.6rem; }
+.about-text h2 span { color: var(--ink-muted); font-size: 1.15rem; font-family: var(--sans); }
+.about-text .body p { max-width: 38rem; color: var(--ink-soft); margin-bottom: 1.2rem; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 2.2rem; }
+.tags li { font-size: .9rem; padding: .35rem .95rem; border-radius: 100px; background: var(--sage-pale); color: var(--moss-deep); border: 1px solid var(--border); }
+.connect { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.connect-links { display: flex; gap: .6rem; list-style: none; }
+.icon-link { display: inline-flex; width: 2.9rem; height: 2.9rem; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border); color: var(--moss); transition: background-color .25s, color .25s; }
+.icon-link:hover { background: var(--moss); color: var(--cream); }
+.icon-link svg { width: 1.15rem; height: 1.15rem; }
+.verified { display: inline-flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--ink-soft); text-decoration: none; }
+.verified svg { flex: none; }
+.verified strong { color: var(--moss); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--terracotta); }
+.mid-cta { margin-top: 2.5rem; }
 
-.hero-text { position: relative; z-index: 2; }
-.hero-kicker {
-  display: inline-flex; align-items: center; gap: 0.8rem;
-  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--moss-mid); margin-bottom: 2rem;
-  animation: fadeSlideUp 1s 0.2s both ease;
-}
-.hero-kicker::before { content: ''; width: 32px; height: 1px; background: var(--moss-mid); }
+/* ─── testimonials ─── */
+.voices { background: var(--moss-deep); color: var(--cream); }
+.voices h2 { color: var(--cream); max-width: 34rem; }
+.voices h2 em { color: var(--terracotta-light); }
+.voices-grid { margin-top: clamp(2.5rem, 5vw, 4rem); columns: 2; column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+.voice { break-inside: avoid; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); padding-top: 1.5rem; border-top: 1px solid rgba(184,203,185,.35); }
+.voice p { font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: #f1f5f0; }
+.voice.feature p { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.35; }
+.voice cite { display: block; margin-top: 1rem; font-style: normal; font-size: .95rem; color: var(--sage); }
 
-h1 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3rem, 5.5vw, 5rem);
-  font-weight: 300; line-height: 1.08;
-  letter-spacing: -0.02em; color: var(--ink);
-  margin-bottom: 2rem;
-  animation: fadeSlideUp 1s 0.35s both ease;
-}
-h1 em { font-style: italic; color: var(--terracotta); }
-h1 .line { display: block; overflow: hidden; }
-h1 .line span { display: block; animation: lineReveal 1s cubic-bezier(0.77,0,0.18,1) both; }
-h1 .line:nth-child(1) span { animation-delay: 0.3s; }
-h1 .line:nth-child(2) span { animation-delay: 0.45s; }
-h1 .line:nth-child(3) span { animation-delay: 0.6s; }
+/* ─── process ─── */
+.steps { list-style: none; margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); counter-reset: step; position: relative; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 1.6rem; height: 1px; background: var(--border); }
+.step { position: relative; counter-increment: step; }
+.step::before { content: counter(step); display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 50%; background: var(--cream); border: 1.5px solid var(--moss); color: var(--moss); font-family: var(--serif); font-size: 1.2rem; position: relative; }
+.step:last-child::before { background: var(--moss); color: var(--cream); }
+.step h3 { margin: 1.4rem 0 .5rem; font-size: 1.4rem; color: var(--moss); }
+.step p { color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
 
-@keyframes lineReveal {
-  from { transform: translateY(105%); }
-  to { transform: translateY(0); }
-}
+/* ─── faq ─── */
+.faq { background: var(--warm); }
+.faq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.faq-intro { position: sticky; top: 6rem; }
+.faq-intro p { margin: 1.2rem 0 1.8rem; color: var(--ink-soft); max-width: 24rem; }
+.faq-list details { border-bottom: 1px solid var(--border); }
+.faq-list details:first-child { border-top: 1px solid var(--border); }
+.faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.4rem 0; font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; color: var(--moss); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; flex: none; width: .65rem; height: .65rem; border-right: 2px solid var(--terracotta-deep); border-bottom: 2px solid var(--terracotta-deep); transform: rotate(45deg); transition: transform .3s var(--ease); margin-bottom: .25rem; }
+.faq-list details[open] summary::after { transform: rotate(-135deg); margin-bottom: -.2rem; }
+.faq-list summary:hover { color: var(--moss-deep); }
+.faq-list .answer { padding: 0 2.5rem 1.6rem 0; max-width: 38rem; color: var(--ink-soft); }
 
-.hero-sub {
-  font-size: 1rem; line-height: 1.85; color: var(--ink-soft);
-  max-width: 440px; margin-bottom: 3rem; font-weight: 300;
-  animation: fadeSlideUp 1s 0.7s both ease;
-}
-.hero-actions {
-  display: flex; align-items: center; gap: 2rem;
-  animation: fadeSlideUp 1s 0.85s both ease;
-}
-.btn-moss {
-  display: inline-flex; align-items: center; gap: 0.7rem;
-  padding: 1rem 2.2rem; background: var(--moss); color: white;
-  text-decoration: none; border-radius: 100px; font-size: 0.8rem;
-  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400;
-  transition: all 0.4s; position: relative; overflow: hidden;
-}
-.btn-moss::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--terracotta); transform: translateX(-101%);
-  transition: transform 0.45s cubic-bezier(0.77,0,0.18,1);
-}
-.btn-moss span, .btn-moss svg { position: relative; z-index: 1; }
-.btn-moss:hover::before { transform: translateX(0); }
-.btn-moss:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(61,90,62,0.25); }
+/* ─── contact ─── */
+.contact { background: var(--moss); color: var(--cream); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.contact h2 { color: var(--cream); font-size: clamp(2.2rem, 5vw, 4rem); }
+.contact h2 em { color: var(--terracotta-light); }
+.contact p { margin-top: 1.3rem; max-width: 32rem; font-size: 1.15rem; color: #e6efe6; }
+.contact-actions { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: .9rem; }
+.contact-art { justify-self: center; width: min(100%, 22rem); }
+.contact-art img { width: 100%; border-radius: 1.5rem; }
 
-.btn-text-link {
-  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--ink-muted); text-decoration: none; display: flex;
-  align-items: center; gap: 0.5rem; transition: gap 0.3s, color 0.3s;
-}
-.btn-text-link:hover { color: var(--ink); gap: 0.9rem; }
+/* ─── footer ─── */
+footer { background: var(--ink); color: #c9d3c9; padding: 4rem 0 2rem; font-size: .98rem; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; }
+.foot-logo { display: inline-block; background: var(--cream); padding: .6rem .9rem; border-radius: .6rem; }
+.foot-logo img { height: 34px; width: auto; }
+.foot-tag { margin-top: 1.2rem; max-width: 22rem; color: #aebbae; }
+.foot-title { font-family: var(--serif); font-size: 1.1rem; color: var(--cream); margin-bottom: 1rem; }
+.foot-links { list-style: none; display: grid; gap: .5rem; }
+.foot-links a { text-decoration: none; color: #c9d3c9; }
+.foot-links a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.foot-social { display: flex; gap: .5rem; margin-top: 1.4rem; list-style: none; }
+.foot-social .icon-link { border-color: rgba(255,255,255,.28); color: #e6efe6; }
+.foot-social .icon-link:hover { background: var(--cream); color: var(--moss-deep); }
+.foot-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; font-size: .9rem; color: #aebbae; }
+.foot-bottom a { color: #c9d3c9; }
 
-/* Hero visual */
-.hero-visual {
-  position: relative; height: 640px;
-  animation: fadeIn 1.4s 0.4s both ease;
-}
-.hero-photo-wrap {
-  position: absolute; inset: 0;
-  clip-path: polygon(15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%, 0% 15%);
-  overflow: hidden; border-radius: 4px;
-  background: var(--sage-pale);
-}
-.hero-photo-wrap img {
-  width: 100%; height: 100%; object-fit: cover;
-  object-position: center top; display: block;
-  transition: transform 6s ease;
-}
-.hero-photo-wrap:hover img { transform: scale(1.04); }
+/* ─── sticky mobile booking bar ─── */
+.book-bar { display: none; }
 
-/* Decorative corner accents */
-.corner-accent {
-  position: absolute; width: 60px; height: 60px;
-  border-color: var(--terracotta); border-style: solid;
+/* ─── motion: one authored moment (hero) plus quiet reveals ─── */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero h1 .line > span { transform: translateY(105%); animation: rise 1s var(--ease) forwards; }
+  .js .hero h1 .line:nth-child(2) > span { animation-delay: .1s; }
+  .js .hero h1 .line:nth-child(3) > span { animation-delay: .2s; }
+  .js .hero h1 .line:nth-child(4) > span { animation-delay: .3s; }
+  .js .hero-fade { opacity: 0; animation: fadein 1s var(--ease) .55s forwards; }
+  .js .portrait { opacity: 0; animation: fadein 1.2s var(--ease) .35s forwards; }
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
 }
-.corner-tl { top: -8px; left: -8px; border-width: 2px 0 0 2px; }
-.corner-br { bottom: -8px; right: -8px; border-width: 0 2px 2px 0; }
+@keyframes rise { to { transform: none; } }
+@keyframes fadein { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
 
-/* Floating info cards */
-.float-card {
-  position: absolute; background: white;
-  border-radius: 18px; padding: 1.2rem 1.5rem;
-  box-shadow: 0 20px 60px rgba(26,31,26,0.12);
-  backdrop-filter: blur(10px);
+/* ─── responsive ─── */
+@media (max-width: 62rem) {
+  .nav-links, .nav .btn { display: none; }
+  .menu-btn { display: block; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+  .steps::before { display: none; }
 }
-.float-card-a {
-  bottom: 3rem; left: -2.5rem;
-  animation: floatA 5s ease-in-out infinite;
+@media (max-width: 52rem) {
+  .hero h1 .line { white-space: normal; }
+  body { font-size: 1.0625rem; padding-bottom: 4.5rem; }
+  .hero-grid, .about-grid, .faq-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 2.5rem; }
+  .portrait { width: min(78%, 21rem); order: 2; }
+  .about-photo, .faq-intro { position: static; }
+  .about-photo { max-width: 24rem; }
+  .areas-list, .voices-grid { columns: 1; }
+  .foot-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .contact-art { order: -1; width: min(70%, 16rem); }
+  .book-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; padding: .7rem var(--pad) calc(.7rem + env(safe-area-inset-bottom)); background: rgba(247,243,236,.96); border-top: 1px solid var(--border); }
+  .book-bar .btn { width: 100%; }
 }
-.float-card-b {
-  top: 2.5rem; right: -2rem;
-  animation: floatB 6s 1s ease-in-out infinite;
-}
-.float-card-name { font-weight: 500; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.25rem; }
-.float-card-sub { font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.05em; }
-.float-card-dot { width: 8px; height: 8px; background: #5cb85c; border-radius: 50%; display: inline-block; margin-right: 0.4rem; animation: pulse-dot 2s infinite; }
-.float-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
-.float-tag {
-  font-size: 0.65rem; padding: 0.2rem 0.6rem; border-radius: 100px;
-  font-weight: 400; letter-spacing: 0.06em;
-}
-.ft-a { background: var(--sage-pale); color: var(--moss); }
-.ft-b { background: #fde8de; color: #c47a5a; }
-.ft-c { background: #e8eaf8; color: #5a5c8a; }
-
-@keyframes floatA { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-10px) rotate(1deg)} }
-@keyframes floatB { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-8px) rotate(-1deg)} }
-@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
-
-/* ─── SCROLL MARQUEE ─── */
-.marquee-section {
-  overflow: hidden; padding: 2rem 0;
-  background: var(--moss); position: relative; z-index: 1;
-}
-.marquee-track {
-  display: flex; gap: 3rem; white-space: nowrap;
-  animation: marquee-scroll 30s linear infinite;
-}
-.marquee-item {
-  display: flex; align-items: center; gap: 1.2rem;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.1rem; font-style: italic; color: rgba(255,255,255,0.7);
-  font-weight: 300; flex-shrink: 0;
-}
-.marquee-dot { width: 4px; height: 4px; background: var(--terracotta); border-radius: 50%; flex-shrink: 0; }
-@keyframes marquee-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-
-/* ─── ABOUT ─── */
-.about {
-  padding: 9rem 5vw; display: grid;
-  grid-template-columns: 1fr 1.1fr; gap: 7rem; align-items: start;
-  background: var(--warm); position: relative; overflow: hidden;
-}
-.about-bg-text {
-  position: absolute; top: 50%; left: -2%; transform: translateY(-50%);
-  font-family: 'Cormorant Garamond', serif; font-size: 18vw;
-  color: rgba(61,90,62,0.04); white-space: nowrap; pointer-events: none;
-  font-weight: 600; line-height: 1; user-select: none;
-}
-.about-photo-col { position: relative; }
-.about-photo-frame {
-  width: 100%; aspect-ratio: 3/4; overflow: hidden;
-  border-radius: 2px;
-  position: relative;
-}
-.about-photo-frame img {
-  width: 100%; height: 100%; object-fit: cover;
-  object-position: center top; display: block;
-  transition: transform 8s ease;
-}
-.about-photo-frame:hover img { transform: scale(1.05); }
-.about-photo-frame::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(61,90,62,0.2) 0%, transparent 50%);
-}
-.about-accent-blob {
-  position: absolute; bottom: -3rem; right: -3rem; width: 200px; height: 200px;
-  background: radial-gradient(circle, var(--sage) 0%, transparent 70%);
-  opacity: 0.4; border-radius: 50%; z-index: -1;
-}
-.about-quote-card {
-  position: absolute; bottom: 3rem; left: -2.5rem;
-  background: white; border-radius: 16px; padding: 1.5rem 1.8rem;
-  max-width: 280px; box-shadow: 0 24px 60px rgba(26,31,26,0.12);
-  border-left: 3px solid var(--terracotta);
-}
-.about-quote-text {
-  font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: 1rem; line-height: 1.65; color: var(--ink-soft);
-}
-.about-quote-line { width: 24px; height: 2px; background: var(--terracotta); margin-top: 0.9rem; }
-
-.about-content { position: relative; z-index: 1; }
-
-.section-eyebrow {
-  display: inline-flex; align-items: center; gap: 0.8rem;
-  font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--terracotta); margin-bottom: 1.4rem; font-weight: 400;
-}
-.section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--terracotta); }
-
-h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2.2rem, 3.5vw, 3.2rem);
-  font-weight: 300; line-height: 1.15; color: var(--ink);
-  margin-bottom: 2rem; letter-spacing: -0.01em;
-}
-h2 em { font-style: italic; color: var(--terracotta); }
-
-.body-p {
-  font-size: 0.95rem; line-height: 1.9; color: var(--ink-soft);
-  font-weight: 300; margin-bottom: 1.3rem;
-}
-
-.modality-grid {
-  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem;
-}
-.modality-tag {
-  font-size: 0.7rem; padding: 0.45rem 1.1rem;
-  border: 1px solid var(--border); border-radius: 100px;
-  color: var(--ink-soft); letter-spacing: 0.06em;
-  transition: all 0.3s;
-}
-.modality-tag:hover { background: var(--moss); color: white; border-color: var(--moss); }
-
-.connect-row { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
-.connect-lbl { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); }
-.connect-icons { display: flex; gap: 0.6rem; }
-.c-icon {
-  width: 40px; height: 40px; border-radius: 10px;
-  border: 1px solid var(--border); display: flex; align-items: center;
-  justify-content: center; color: var(--ink-soft); text-decoration: none;
-  transition: all 0.3s;
-}
-.c-icon svg { width: 16px; height: 16px; }
-.c-icon:hover { background: var(--moss); color: white; border-color: var(--moss); transform: translateY(-3px); }
-
-.verified-badge {
-  display: inline-flex; align-items: center; gap: 0.7rem;
-  background: white; border: 1px solid var(--border); border-radius: 10px;
-  padding: 0.55rem 1rem; margin-top: 1.5rem; text-decoration: none;
-}
-.verified-badge-text { font-size: 0.7rem; color: var(--ink-muted); letter-spacing: 0.04em; }
-.verified-badge-text strong { color: var(--ink-soft); font-weight: 500; }
-
-/* ─── AREAS ─── */
-.areas { padding: 9rem 5vw; position: relative; }
-.areas-header { text-align: center; max-width: 580px; margin: 0 auto 5rem; }
-.areas-header .body-p { font-style: italic; }
-
-.areas-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
-}
-.area-card {
-  padding: 1.5rem 1.6rem; background: white;
-  border: 1px solid var(--border); border-radius: 14px;
-  font-size: 0.88rem; color: var(--ink-soft);
-  display: flex; flex-direction: column; gap: 0.8rem;
-  transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
-  position: relative; overflow: hidden;
-}
-.area-card::before {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg, var(--sage-pale) 0%, transparent 60%);
-  opacity: 0; transition: opacity 0.35s;
-}
-.area-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(61,90,62,0.12); border-color: var(--sage); }
-.area-card:hover::before { opacity: 1; }
-.area-emoji { font-size: 1.4rem; position: relative; }
-.area-name { font-size: 0.85rem; color: var(--ink); font-weight: 400; position: relative; }
-
-.areas-note {
-  margin-top: 2.5rem; text-align: center;
-  font-size: 0.85rem; color: var(--ink-muted); font-style: italic;
-  line-height: 1.8; max-width: 720px; margin-left: auto; margin-right: auto;
-}
-
-/* ─── TESTIMONIALS ─── */
-.testimonials {
-  padding: 9rem 5vw; background: var(--moss); position: relative; overflow: hidden;
-}
-.testimonials-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  opacity: 0.06;
-}
-.testimonials .section-eyebrow { color: var(--sage); }
-.testimonials .section-eyebrow::before { background: var(--sage); }
-.testimonials h2 { color: white; }
-.testimonials h2 em { color: var(--terracotta-light); }
-.t-header { margin-bottom: 4rem; }
-
-.t-track-wrap { overflow: hidden; position: relative; }
-.t-track {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-.t-card {
-  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 20px; padding: 2.5rem;
-  display: flex; flex-direction: column; gap: 1.5rem;
-  transition: all 0.35s; backdrop-filter: blur(10px);
-}
-.t-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
-.t-card.warm { background: rgba(196,122,90,0.15); border-color: rgba(196,122,90,0.25); }
-.t-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.2em; }
-.t-quote-mark {
-  font-family: 'Cormorant Garamond', serif; font-size: 5rem;
-  line-height: 0.5; color: rgba(255,255,255,0.12);
-  font-weight: 300; margin-bottom: -1rem;
-}
-.t-text {
-  font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,0.82);
-  flex-grow: 1;
-}
-.t-author { font-size: 0.72rem; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* ─── FAQ ─── */
-.faq { padding: 9rem 5vw; background: var(--warm); }
-.faq-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start; }
-.faq-left h2 { margin-bottom: 1.5rem; }
-.faq-left .body-p { margin-bottom: 2.5rem; }
-.faq-whatsapp {
-  display: inline-flex; align-items: center; gap: 0.8rem;
-  padding: 0.9rem 1.8rem; background: var(--ink); color: white;
-  text-decoration: none; border-radius: 100px; font-size: 0.78rem;
-  letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.35s;
-}
-.faq-whatsapp:hover { background: var(--moss); transform: translateY(-2px); }
-
-.faq-list { display: flex; flex-direction: column; }
-.faq-item {
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-.faq-item:first-child { border-top: 1px solid var(--border); }
-.faq-q-row {
-  padding: 1.6rem 0; display: flex; justify-content: space-between;
-  align-items: center; gap: 1rem; cursor: none;
-  font-size: 0.95rem; font-weight: 400; color: var(--ink);
-  user-select: none; transition: color 0.2s;
-}
-.faq-q-row:hover { color: var(--terracotta); }
-.faq-icon {
-  width: 28px; height: 28px; flex-shrink: 0;
-  border: 1px solid var(--border); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; color: var(--terracotta);
-  transition: all 0.35s; font-weight: 300;
-}
-.faq-item.open .faq-icon { background: var(--terracotta); color: white; transform: rotate(45deg); border-color: var(--terracotta); }
-.faq-a {
-  max-height: 0; overflow: hidden;
-  transition: max-height 0.45s cubic-bezier(0.77,0,0.18,1), padding 0.35s;
-  font-size: 0.88rem; line-height: 1.85; color: var(--ink-muted);
-  font-weight: 300;
-}
-.faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.6rem; }
-
-/* ─── PROCESS ─── */
-.process {
-  padding: 9rem 5vw; position: relative; overflow: hidden;
-  background: var(--cream);
-}
-.process-bg-ring {
-  position: absolute; width: 600px; height: 600px;
-  border: 1px solid rgba(61,90,62,0.08); border-radius: 50%;
-  top: 50%; left: 50%; transform: translate(-50%,-50%);
-  pointer-events: none;
-}
-.process-bg-ring-2 {
-  position: absolute; width: 900px; height: 900px;
-  border: 1px solid rgba(61,90,62,0.05); border-radius: 50%;
-  top: 50%; left: 50%; transform: translate(-50%,-50%);
-  pointer-events: none;
-}
-.process-header { text-align: center; max-width: 540px; margin: 0 auto 5rem; }
-.process-steps {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
-  position: relative;
-}
-.process-steps::before {
-  content: ''; position: absolute; top: 1.7rem;
-  left: 12.5%; right: 12.5%; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--sage), var(--sage), transparent);
-}
-.p-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4rem; }
-.p-num {
-  width: 44px; height: 44px; border-radius: 50%;
-  background: white; border: 1.5px solid var(--sage);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Cormorant Garamond', serif; font-style: italic;
-  color: var(--moss-mid); font-size: 1.1rem; position: relative; z-index: 1;
-  transition: all 0.35s;
-}
-.p-step:hover .p-num { background: var(--moss); border-color: var(--moss); color: white; transform: scale(1.1); }
-.p-title {
-  font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
-  color: var(--ink); font-weight: 400;
-}
-.p-desc { font-size: 0.83rem; line-height: 1.75; color: var(--ink-muted); font-weight: 300; }
-
-/* ─── GET STARTED ─── */
-.get-started { overflow: hidden; position: relative; }
-.get-started-inner { display: grid; grid-template-columns: 1fr 1fr; min-height: 620px; align-items: stretch; }
-.gs-photo { position: relative; overflow: hidden; }
-.gs-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-.gs-photo::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(to right, transparent 60%, var(--ink) 100%);
-}
-.gs-content {
-  background: var(--ink); padding: 6rem 5vw 6rem 4rem;
-  display: flex; flex-direction: column; justify-content: center;
-  position: relative;
-}
-.gs-content::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at 80% 50%, rgba(61,90,62,0.2) 0%, transparent 60%);
-  pointer-events: none;
-}
-.gs-content .section-eyebrow { color: var(--sage); }
-.gs-content .section-eyebrow::before { background: var(--sage); }
-.gs-content h2 { color: white; margin-bottom: 1.5rem; }
-.gs-content h2 em { color: var(--terracotta-light); }
-.gs-content .body-p { color: rgba(255,255,255,0.6); margin-bottom: 3rem; }
-.gs-buttons { display: flex; flex-direction: column; gap: 1rem; position: relative; z-index: 1; }
-.gs-btn {
-  display: flex; align-items: center; gap: 1.2rem;
-  padding: 1rem 1.5rem; border-radius: 14px;
-  text-decoration: none; color: white; transition: all 0.35s;
-  max-width: 360px; border: 1px solid transparent;
-}
-.gs-btn-primary { background: var(--terracotta); }
-.gs-btn-secondary { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.15); }
-.gs-btn:hover { transform: translateX(6px); }
-.gs-btn-primary:hover { background: #b86e4a; }
-.gs-btn-secondary:hover { background: rgba(255,255,255,0.12); }
-.gs-btn-img { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; border-radius: 10px; }
-.gs-btn-label { flex-grow: 1; }
-.gs-btn-label span { display: block; font-size: 0.72rem; opacity: 0.6; letter-spacing: 0.08em; text-transform: uppercase; }
-.gs-btn-label strong { display: block; font-size: 1rem; font-weight: 500; margin-top: 0.15rem; }
-
-/* ─── FOOTER ─── */
-footer {
-  padding: 5rem 5vw 2.5rem; background: var(--ink);
-  color: rgba(255,255,255,0.5);
-}
-.footer-inner {
-  display: grid; grid-template-columns: 2fr 1fr 1fr;
-  gap: 5rem; padding-bottom: 3.5rem;
-  border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 2.5rem;
-}
-.footer-logo img { height: 44px; width: auto; filter: brightness(0) invert(1); opacity: 0.8; margin-bottom: 1.2rem; display: block; }
-.footer-tagline { font-size: 0.84rem; line-height: 1.8; max-width: 260px; font-weight: 300; }
-.footer-social { display: flex; gap: 0.8rem; margin-top: 1.8rem; }
-.footer-social a {
-  width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 8px; display: flex; align-items: center; justify-content: center;
-  color: rgba(255,255,255,0.5); text-decoration: none; transition: all 0.3s;
-}
-.footer-social a svg { width: 14px; height: 14px; }
-.footer-social a:hover { border-color: var(--terracotta); color: var(--terracotta); }
-.footer-col-title {
-  font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase;
-  color: rgba(255,255,255,0.3); margin-bottom: 1.5rem; font-weight: 500;
-}
-.footer-links { list-style: none; }
-.footer-links li { margin-bottom: 0.8rem; }
-.footer-links a {
-  font-size: 0.85rem; color: rgba(255,255,255,0.5);
-  text-decoration: none; transition: color 0.2s;
-}
-.footer-links a:hover { color: white; }
-.footer-bottom {
-  display: flex; align-items: center; justify-content: space-between;
-  font-size: 0.75rem; color: rgba(255,255,255,0.25);
-}
-
-/* ─── REVEAL ANIMATIONS ─── */
-@keyframes fadeSlideUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
-@keyframes fadeIn { from{opacity:0} to{opacity:1} }
-.reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1); }
-.reveal.up { opacity: 1; transform: none; }
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-
-/* ─── MOBILE ─── */
-@media (max-width: 960px) {
-  .hero { grid-template-columns: 1fr; padding-top: 120px; }
-  .hero-visual { height: 480px; order: -1; }
-  .float-card-b { display: none; }
-  .float-card-a { left: 0; }
-  .about { grid-template-columns: 1fr; gap: 4rem; }
-  .about-quote-card { left: 0; bottom: 1.5rem; }
-  .areas-grid { grid-template-columns: repeat(2, 1fr); }
-  .t-track { grid-template-columns: 1fr; }
-  .faq-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .process-steps { grid-template-columns: 1fr 1fr; }
-  .process-steps::before { display: none; }
-  .get-started-inner { grid-template-columns: 1fr; }
-  .gs-photo { height: 320px; }
-  .gs-content { padding: 4rem 5vw; }
-  .footer-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .nav-links, .nav-cta { display: none; }
-  .hamburger { display: flex; }
-  body { cursor: auto; }
-  .cursor, .cursor-ring { display: none; }
-}
-@media (max-width: 560px) {
-  .areas-grid { grid-template-columns: 1fr; }
-  .process-steps { grid-template-columns: 1fr; }
+@media (max-width: 30rem) {
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .hero-actions .btn { width: 100%; }
+  .contact-actions .btn { width: 100%; }
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Cursor -->
-<div class="cursor" id="cur"></div>
-<div class="cursor-ring" id="curRing"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo"><img src="https://ridhimakushal.com/_assets/media/50b0a53997e50c9d7db40dd2832f7ec8.png" alt="Therapy Services by Ridhima Kushal"></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#areas">Areas</a></li>
+        <li><a href="#testimonials">Feedback</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener" class="btn btn-primary">Book Intro Call</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#areas">Areas</a>
+    <a href="#testimonials">Feedback</a>
+    <a href="#process">Process</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn btn-primary" href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener">Book Intro Call</a>
+  </div>
+</header>
 
-<!-- Grain -->
-<div class="grain"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo">
-    <img src="https://ridhimakushal.com/_assets/media/50b0a53997e50c9d7db40dd2832f7ec8.png" alt="Therapy Services by Ridhima Kushal">
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#areas">Areas</a></li>
-    <li><a href="#testimonials">Feedback</a></li>
-    <li><a href="#faq">FAQ</a></li>
-  </ul>
-  <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" class="nav-cta"><span>Book Intro Call</span></a>
-  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<div class="mobile-menu" id="mobileMenu">
-  <button class="close-btn" onclick="toggleMenu()">✕</button>
-  <a href="#about" onclick="toggleMenu()">About</a>
-  <a href="#areas" onclick="toggleMenu()">Areas</a>
-  <a href="#testimonials" onclick="toggleMenu()">Feedback</a>
-  <a href="#faq" onclick="toggleMenu()">FAQ</a>
-  <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank">Book Intro Call</a>
-</div>
+<main id="main">
 
 <!-- HERO -->
-<section class="hero" id="home">
-  <!-- Botanical SVG Background -->
-  <div class="hero-bg">
-    <!-- Leaf cluster top-right -->
-    <svg class="parallax-slow" style="top:-5%;right:-3%;width:420px;opacity:0.07;" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M200 380 C200 380 80 300 60 200 C40 100 120 20 200 20 C280 20 360 100 340 200 C320 300 200 380 200 380Z" fill="#3d5a3e"/>
-      <path d="M200 380 C200 380 160 280 180 180 C200 80 260 40 200 20" stroke="#3d5a3e" stroke-width="2"/>
-      <path d="M150 320 C120 280 130 240 180 220" stroke="#3d5a3e" stroke-width="1.5"/>
-      <path d="M170 350 C140 310 150 260 200 240" stroke="#3d5a3e" stroke-width="1.5"/>
-    </svg>
-    <!-- Small leaf bottom-left -->
-    <svg class="parallax-fast" style="bottom:5%;left:-2%;width:280px;opacity:0.05;" viewBox="0 0 300 300" fill="none">
-      <ellipse cx="150" cy="150" rx="80" ry="140" fill="#3d5a3e" transform="rotate(-30 150 150)"/>
-      <line x1="150" y1="50" x2="150" y2="250" stroke="#8aab8c" stroke-width="1.5"/>
-      <line x1="150" y1="100" x2="110" y2="140" stroke="#8aab8c" stroke-width="1"/>
-      <line x1="150" y1="130" x2="190" y2="160" stroke="#8aab8c" stroke-width="1"/>
-      <line x1="150" y1="160" x2="110" y2="190" stroke="#8aab8c" stroke-width="1"/>
-    </svg>
-    <!-- Floating circles -->
-    <svg style="top:20%;right:15%;width:160px;opacity:0.06;" viewBox="0 0 160 160">
-      <circle cx="80" cy="80" r="75" stroke="#c47a5a" stroke-width="1" fill="none"/>
-      <circle cx="80" cy="80" r="55" stroke="#c47a5a" stroke-width="0.5" fill="none" stroke-dasharray="4 6"/>
-    </svg>
-  </div>
-
-  <div class="hero-text">
-    <div class="hero-kicker">Counselling Psychologist · Mumbai &amp; Online</div>
-    <h1>
-      <span class="line"><span>Where who</span></span>
-      <span class="line"><span>you are, and who</span></span>
-      <span class="line"><span>you are <em>becoming,</em></span></span>
-      <span class="line"><span>meet.</span></span>
-    </h1>
-    <p class="hero-sub">Online therapy for anxiety, self-worth, grief, burnout &amp; relationships. Start with a free 15‑minute intro call.</p>
-    <div class="hero-actions">
-      <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" class="btn-moss">
-        <span>Reserve Your Intro Call</span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a href="#about" class="btn-text-link">
-        Meet Ridhima
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="hero-photo-wrap">
-      <img src="https://ridhimakushal.com/_assets/media/7f50ed1a0e1b2b7a01a5e7aafe23453d.jpg" alt="Ridhima Kushal">
-      <div class="corner-accent corner-tl"></div>
-      <div class="corner-accent corner-br"></div>
-    </div>
-    <div class="float-card float-card-a">
-      <div class="float-card-name"><span class="float-card-dot"></span>Ridhima Kushal (she/her)</div>
-      <div class="float-card-sub">Counselling Psychologist</div>
-      <div class="float-tags">
-        <span class="float-tag ft-a">Narrative Therapy</span>
-        <span class="float-tag ft-b">IFS</span>
-        <span class="float-tag ft-c">ACT</span>
+<section class="hero on-moss" id="home">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="hero-meta hero-fade">Counselling Psychologist · Mumbai &amp; Online</p>
+      <h1>
+        <span class="line"><span>Where who</span></span>
+        <span class="line"><span>you are, and who</span></span>
+        <span class="line"><span>you are <em>becoming,</em></span></span>
+        <span class="line"><span>meet.</span></span>
+      </h1>
+      <p class="hero-sub hero-fade">Online therapy for anxiety, self-worth, grief, burnout &amp; relationships. Start with a free 15‑minute intro call.</p>
+      <div class="hero-actions hero-fade">
+        <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener" class="btn btn-light">Reserve Your Intro Call</a>
+        <a href="#about" class="btn btn-ghost">Meet Ridhima</a>
       </div>
+      <p class="hero-note hero-fade">No pressure, no commitment required.</p>
     </div>
-    <div class="float-card float-card-b">
-      <div style="font-size:0.7rem;color:#7a8a7a;letter-spacing:0.06em;margin-bottom:0.5rem;">Approach</div>
-      <div class="float-tags">
-        <span class="float-tag ft-a">CBT</span>
-        <span class="float-tag ft-b">Trauma-informed</span>
-      </div>
-      <div class="float-tags" style="margin-top:0.3rem">
-        <span class="float-tag ft-c">Humanistic</span>
-        <span class="float-tag ft-a">Parts Work</span>
-      </div>
-    </div>
+    <figure class="portrait">
+      <div class="portrait-frame"><img src="https://ridhimakushal.com/_assets/media/7f50ed1a0e1b2b7a01a5e7aafe23453d.jpg" alt="Ridhima Kushal" width="800" height="1000" fetchpriority="high"></div>
+      <figcaption class="portrait-cap"><strong>Ridhima Kushal (she/her)</strong><br>Narrative Therapy · IFS · ACT · CBT</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-section">
-  <div class="marquee-track">
-    <div class="marquee-item"><span class="marquee-dot"></span>Anxiety &amp; Stress</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Self-worth</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Grief &amp; Loss</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Burnout</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Trauma &amp; Abuse</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Relationships</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Identity</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Depression</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Anxiety &amp; Stress</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Self-worth</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Grief &amp; Loss</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Burnout</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Trauma &amp; Abuse</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Relationships</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Identity</div>
-    <div class="marquee-item"><span class="marquee-dot"></span>Depression</div>
-  </div>
-</div>
-
 <!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-bg-text">Ridhima</div>
-  <div class="about-photo-col reveal">
-    <div class="about-photo-frame">
-      <img src="https://ridhimakushal.com/_assets/media/0b74da1fa9f82cc95dd0933aa2125941.jpg" alt="Ridhima Kushal">
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <div class="frame"><img src="https://ridhimakushal.com/_assets/media/0b74da1fa9f82cc95dd0933aa2125941.jpg" alt="Ridhima Kushal" loading="lazy" width="800" height="1000"></div>
+      <blockquote class="about-quote">"I do not view people only through diagnostic labels — I focus on understanding the person behind the experience."</blockquote>
     </div>
-    <div class="about-accent-blob"></div>
-    <div class="about-quote-card">
-      <p class="about-quote-text">"I do not view people only through diagnostic labels — I focus on understanding the person behind the experience."</p>
-      <div class="about-quote-line"></div>
-    </div>
-  </div>
-  <div class="about-content reveal reveal-delay-2">
-    <div class="section-eyebrow">About Me</div>
-    <h2>Ridhima Kushal <em>(she/her)</em></h2>
-    <p class="body-p">I believe therapy is about more than simply managing symptoms. It is about learning to sit with your emotions, even the difficult ones, rather than pushing them away. Healing is not a one-size-fits-all journey.</p>
-    <p class="body-p">My work often engages with themes of attachment, self-worth, anxiety, boundaries, burnout, and grief, holding space for what is often left unspoken. Much of my work focuses on helping people notice patterns, especially in how they relate to themselves and others.</p>
-    <p class="body-p">My approach is trauma-informed, reflective, and integrative. I draw from Narrative Therapy and Internal Family Systems (IFS), while also grounding my work in humanistic and relational perspectives. Therapy, for me, is a collaborative process where we explore, reflect, and build practical tools.</p>
-    <p class="body-p">I believe effective therapy comes from not always having all the answers, but from asking the right questions at the right time.</p>
-    <div class="modality-grid">
-      <span class="modality-tag">Narrative Therapy</span>
-      <span class="modality-tag">Internal Family Systems</span>
-      <span class="modality-tag">Parts Work</span>
-      <span class="modality-tag">CBT</span>
-      <span class="modality-tag">ACT</span>
-      <span class="modality-tag">Trauma-informed</span>
-      <span class="modality-tag">Humanistic</span>
-    </div>
-    <div class="connect-row">
-      <span class="connect-lbl">Connect</span>
-      <div class="connect-icons">
-        <a href="https://wa.me/7304870384" target="_blank" class="c-icon" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
-        <a href="mailto:ridhimakushaltherapy@gmail.com" class="c-icon" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </a>
-        <a href="https://www.instagram.com/vulnerablewithridhima/" target="_blank" class="c-icon" title="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ridhima-k-279434166" target="_blank" class="c-icon" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    <div class="about-text reveal">
+      <h2>Ridhima Kushal <span>(she/her)</span></h2>
+      <div class="body">
+        <p>I believe therapy is about more than simply managing symptoms. It is about learning to sit with your emotions, even the difficult ones, rather than pushing them away. Healing is not a one-size-fits-all journey.</p>
+        <p>My work often engages with themes of attachment, self-worth, anxiety, boundaries, burnout, and grief, holding space for what is often left unspoken. Much of my work focuses on helping people notice patterns, especially in how they relate to themselves and others.</p>
+        <p>My approach is trauma-informed, reflective, and integrative. I draw from Narrative Therapy and Internal Family Systems (IFS), while also grounding my work in humanistic and relational perspectives. Therapy, for me, is a collaborative process where we explore, reflect, and build practical tools.</p>
+        <p>I believe effective therapy comes from not always having all the answers, but from asking the right questions at the right time.</p>
+      </div>
+      <ul class="tags" aria-label="Approaches">
+        <li>Narrative Therapy</li><li>Internal Family Systems</li><li>Parts Work</li><li>CBT</li><li>ACT</li><li>Trauma-informed</li><li>Humanistic</li>
+      </ul>
+      <div class="connect">
+        <ul class="connect-links" aria-label="Connect">
+          <li><a class="icon-link" href="https://wa.me/7304870384" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></li>
+          <li><a class="icon-link" href="mailto:ridhimakushaltherapy@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a></li>
+          <li><a class="icon-link" href="https://www.instagram.com/vulnerablewithridhima/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/ridhima-k-279434166" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+        </ul>
+        <a href="https://www.therapyroute.com" target="_blank" rel="noopener" class="verified">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#3d5a3e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Verified by <strong>Therapy Route</strong></span>
         </a>
       </div>
+      <div class="mid-cta">
+        <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener" class="btn btn-primary">Reserve Your Intro Call</a>
+      </div>
     </div>
-    <a href="https://www.therapyroute.com" target="_blank" class="verified-badge">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#5a7a5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="verified-badge-text">Verified by <strong>Therapy Route</strong></span>
-    </a>
   </div>
 </section>
 
 <!-- AREAS -->
-<section class="areas" id="areas">
-  <!-- Botanical SVG decorations -->
-  <svg style="position:absolute;top:-40px;right:3%;width:180px;opacity:0.06;pointer-events:none;" viewBox="0 0 200 300" fill="none">
-    <path d="M100 280 C100 280 20 220 10 140 C0 60 60 10 100 10 C140 10 200 60 190 140 C180 220 100 280 100 280Z" fill="#3d5a3e"/>
-    <path d="M100 280 C100 280 80 200 90 120 C100 40 140 20 100 10" stroke="#5a7a5c" stroke-width="2"/>
-  </svg>
-
-  <div class="areas-header reveal">
-    <div class="section-eyebrow">Areas of Concern</div>
-    <h2>You don't have to face these <em>alone</em></h2>
-    <p class="body-p" style="font-style:italic;">A safe, inclusive space for all identities and experiences.</p>
+<section class="section areas" id="areas">
+  <div class="wrap">
+    <div class="areas-head reveal">
+      <h2>You don't have to face these <em>alone</em></h2>
+      <p class="lede">A safe, inclusive space for all identities and experiences.</p>
+    </div>
+    <ul class="areas-list reveal">
+      <li>Anxiety &amp; Stress</li>
+      <li>Depression</li>
+      <li>Self-worth</li>
+      <li>Burnout</li>
+      <li>Gender Identity</li>
+      <li>Relationship Challenges</li>
+      <li>Grief &amp; Loss</li>
+      <li>Trauma &amp; Abuse</li>
+      <li>Attachment Patterns</li>
+      <li>Identity &amp; Boundaries</li>
+      <li>Personal Growth</li>
+      <li>Interpersonal Patterns</li>
+    </ul>
+    <p class="areas-note reveal">My practice is queer-affirmative, caste, culture &amp; religion-sensitive, and neurodiversity-affirming. If you're facing something unique to your experience, feel free to reach out.</p>
   </div>
-  <div class="areas-grid">
-    <div class="area-card reveal"><div class="area-emoji">😰</div><div class="area-name">Anxiety &amp; Stress</div></div>
-    <div class="area-card reveal reveal-delay-1"><div class="area-emoji">😔</div><div class="area-name">Depression</div></div>
-    <div class="area-card reveal reveal-delay-2"><div class="area-emoji">💛</div><div class="area-name">Self-worth</div></div>
-    <div class="area-card reveal reveal-delay-3"><div class="area-emoji">🔥</div><div class="area-name">Burnout</div></div>
-    <div class="area-card reveal"><div class="area-emoji">🌈</div><div class="area-name">Gender Identity</div></div>
-    <div class="area-card reveal reveal-delay-1"><div class="area-emoji">💔</div><div class="area-name">Relationship Challenges</div></div>
-    <div class="area-card reveal reveal-delay-2"><div class="area-emoji">🕊️</div><div class="area-name">Grief &amp; Loss</div></div>
-    <div class="area-card reveal reveal-delay-3"><div class="area-emoji">🌪</div><div class="area-name">Trauma &amp; Abuse</div></div>
-    <div class="area-card reveal"><div class="area-emoji">🧩</div><div class="area-name">Attachment Patterns</div></div>
-    <div class="area-card reveal reveal-delay-1"><div class="area-emoji">🪞</div><div class="area-name">Identity &amp; Boundaries</div></div>
-    <div class="area-card reveal reveal-delay-2"><div class="area-emoji">🌱</div><div class="area-name">Personal Growth</div></div>
-    <div class="area-card reveal reveal-delay-3"><div class="area-emoji">🤝</div><div class="area-name">Interpersonal Patterns</div></div>
-  </div>
-  <p class="areas-note reveal">My practice is queer-affirmative, caste, culture &amp; religion-sensitive, and neurodiversity-affirming. If you're facing something unique to your experience, feel free to reach out.</p>
 </section>
 
 <!-- TESTIMONIALS -->
-<section class="testimonials" id="testimonials">
-  <!-- SVG botanical bg -->
-  <svg class="testimonials-bg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
-    <ellipse cx="200" cy="300" rx="300" ry="500" fill="white" opacity="0.03"/>
-    <ellipse cx="1000" cy="300" rx="250" ry="400" fill="white" opacity="0.03"/>
-    <circle cx="600" cy="100" r="180" stroke="white" stroke-width="1" fill="none" opacity="0.05"/>
-    <circle cx="600" cy="100" r="300" stroke="white" stroke-width="0.5" fill="none" opacity="0.03" stroke-dasharray="6 8"/>
-  </svg>
-
-  <div class="t-header reveal">
-    <div class="section-eyebrow">Client Feedback</div>
-    <h2>Healing shared in <em>their own words</em></h2>
-  </div>
-  <div class="t-track">
-    <div class="t-card reveal">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">Ridhima is incredibly insightful and makes you think deeply about your issues. She doesn't just skim the surface; she helps you get to the root of the problem. I finally understood what was really going on with me, and I never ever felt judged with her.</p>
-      <div class="t-author">— Client · Self-worth &amp; Relationships</div>
-    </div>
-    <div class="t-card warm reveal reveal-delay-1">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">This is my first time being in therapy and so far, I'm really liking Ridhima's approach towards me. She quickly created a safe space for me and made me very comfortable with letting my feelings to the surface.</p>
-      <div class="t-author">— Client · First-time therapy</div>
-    </div>
-    <div class="t-card reveal reveal-delay-2">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">With Ridhima, I always felt understood. She goes out of her way to see things from my perspective and make complex emotions easier to grasp. Her commitment and focus on me made all the difference.</p>
-      <div class="t-author">— Client · Anxiety &amp; Burnout</div>
-    </div>
-    <div class="t-card reveal">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">From the start, I felt accepted and supported by Ridhima. She created a safe space for me to explore my thoughts and emotions without judgment. The skills and tools I've learned have been super helpful.</p>
-      <div class="t-author">— Client · Emotional wellbeing</div>
-    </div>
-    <div class="t-card warm reveal reveal-delay-1">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">My experience has been amazing. She never judged me; rather, she always helped me understand that it's the pain in my life that I want to end, not my life itself. She has helped me build my autonomy.</p>
-      <div class="t-author">— Client · Trauma &amp; Recovery</div>
-    </div>
-    <div class="t-card reveal reveal-delay-2">
-      <div class="t-stars">★★★★★</div>
-      <div class="t-quote-mark">"</div>
-      <p class="t-text">Therapy with Ridhima has been extremely helpful so far; it's helped me navigate my life and its challenges while also providing a safe space for me to feel centered. I am truly grateful.</p>
-      <div class="t-author">— Client · Life transitions</div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="faq-inner">
-    <div class="faq-left reveal">
-      <div class="section-eyebrow">FAQ</div>
-      <h2>What the <em>FAQ's!</em></h2>
-      <p class="body-p">Everything you might want to know before we begin. Still have questions? Just drop me a text.</p>
-      <a href="https://wa.me/7304870384" target="_blank" class="faq-whatsapp">
-        Drop a Text
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-    </div>
-    <div class="faq-list reveal reveal-delay-2">
-      <div class="faq-item open">
-        <div class="faq-q-row" onclick="toggleFaq(this)">How can I get started? <div class="faq-icon">+</div></div>
-        <div class="faq-a">The best way to start is by booking a free 15-minute intro call with me. It's a call where we get to know each other, talk about what you're looking for, and see if we're a good fit.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q-row" onclick="toggleFaq(this)">What areas of concern do you work with? <div class="faq-icon">+</div></div>
-        <div class="faq-a">I work with individuals navigating anxiety, stress, depression, self-worth, burnout, gender identity, relationship challenges, grief, losing a loved one, and physical, sexual &amp; emotional abuse. My practice is queer-affirmative, caste, culture, and religion-sensitive.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q-row" onclick="toggleFaq(this)">What is your approach to therapy? <div class="faq-icon">+</div></div>
-        <div class="faq-a">My approach to therapy is collaborative and client-centered. I draw from Narrative Therapy, Internal Family Systems, Parts Work, CBT &amp; ACT to create a process that is personal and meaningful for you.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q-row" onclick="toggleFaq(this)">Do you offer online or in-person sessions? <div class="faq-icon">+</div></div>
-        <div class="faq-a">I offer both online and offline sessions. Online sessions are conducted via Google Meet. Offline sessions are currently available only in Mumbai; the address will be shared upon booking confirmation.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q-row" onclick="toggleFaq(this)">Do I need to have a big problem to come to therapy? <div class="faq-icon">+</div></div>
-        <div class="faq-a">Not at all! You don't have to be going through a crisis or disorder to come. Therapy can help with understanding yourself better, growing as a person, or simply having a space to be heard.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q-row" onclick="toggleFaq(this)">How long does therapy take? <div class="faq-icon">+</div></div>
-        <div class="faq-a">The duration of therapy is different for everyone. Some people find value in short-term work focused on a specific concern, while others prefer longer-term exploration. We'll figure out what feels right for you together.</div>
-      </div>
+<section class="section voices on-moss" id="testimonials">
+  <div class="wrap">
+    <h2 class="reveal">Healing shared in <em>their own words</em></h2>
+    <div class="voices-grid">
+      <figure class="voice feature reveal">
+        <blockquote><p>Ridhima is incredibly insightful and makes you think deeply about your issues. She doesn't just skim the surface; she helps you get to the root of the problem. I finally understood what was really going on with me, and I never ever felt judged with her.</p></blockquote>
+        <figcaption><cite>Client · Self-worth &amp; Relationships</cite></figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <blockquote><p>This is my first time being in therapy and so far, I'm really liking Ridhima's approach towards me. She quickly created a safe space for me and made me very comfortable with letting my feelings to the surface.</p></blockquote>
+        <figcaption><cite>Client · First-time therapy</cite></figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <blockquote><p>With Ridhima, I always felt understood. She goes out of her way to see things from my perspective and make complex emotions easier to grasp. Her commitment and focus on me made all the difference.</p></blockquote>
+        <figcaption><cite>Client · Anxiety &amp; Burnout</cite></figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <blockquote><p>From the start, I felt accepted and supported by Ridhima. She created a safe space for me to explore my thoughts and emotions without judgment. The skills and tools I've learned have been super helpful.</p></blockquote>
+        <figcaption><cite>Client · Emotional wellbeing</cite></figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <blockquote><p>My experience has been amazing. She never judged me; rather, she always helped me understand that it's the pain in my life that I want to end, not my life itself. She has helped me build my autonomy.</p></blockquote>
+        <figcaption><cite>Client · Trauma &amp; Recovery</cite></figcaption>
+      </figure>
+      <figure class="voice reveal">
+        <blockquote><p>Therapy with Ridhima has been extremely helpful so far; it's helped me navigate my life and its challenges while also providing a safe space for me to feel centered. I am truly grateful.</p></blockquote>
+        <figcaption><cite>Client · Life transitions</cite></figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
 <!-- PROCESS -->
-<section class="process" id="process">
-  <div class="process-bg-ring"></div>
-  <div class="process-bg-ring-2"></div>
-  <div class="process-header reveal">
-    <div class="section-eyebrow">Getting Started</div>
-    <h2>Your journey, <em>step by step</em></h2>
+<section class="section process" id="process">
+  <div class="wrap">
+    <h2 class="reveal">Your journey, <em>step by step</em></h2>
+    <ol class="steps reveal">
+      <li class="step">
+        <h3>Drop a Text</h3>
+        <p>Reach out whenever you're ready. No pressure, no commitment required.</p>
+      </li>
+      <li class="step">
+        <h3>Free Intro Call</h3>
+        <p>A free 15-minute call to get to know each other and see if we're a good fit.</p>
+      </li>
+      <li class="step">
+        <h3>First Session</h3>
+        <p>An open, relaxed conversation — your story, your pace, your space.</p>
+      </li>
+      <li class="step">
+        <h3>Ongoing Work</h3>
+        <p>Regular sessions online via Google Meet, or in-person in Mumbai.</p>
+      </li>
+    </ol>
   </div>
-  <div class="process-steps">
-    <div class="p-step reveal">
-      <div class="p-num">01</div>
-      <div class="p-title">Drop a Text</div>
-      <p class="p-desc">Reach out whenever you're ready. No pressure, no commitment required.</p>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-intro reveal">
+      <h2>What the <em>FAQ's!</em></h2>
+      <p>Everything you might want to know before we begin. Still have questions? Just drop me a text.</p>
+      <a href="https://wa.me/7304870384" target="_blank" rel="noopener" class="btn btn-ghost-dark">Drop a Text</a>
     </div>
-    <div class="p-step reveal reveal-delay-1">
-      <div class="p-num">02</div>
-      <div class="p-title">Free Intro Call</div>
-      <p class="p-desc">A free 15-minute call to get to know each other and see if we're a good fit.</p>
-    </div>
-    <div class="p-step reveal reveal-delay-2">
-      <div class="p-num">03</div>
-      <div class="p-title">First Session</div>
-      <p class="p-desc">An open, relaxed conversation — your story, your pace, your space.</p>
-    </div>
-    <div class="p-step reveal reveal-delay-3">
-      <div class="p-num">04</div>
-      <div class="p-title">Ongoing Work</div>
-      <p class="p-desc">Regular sessions online via Google Meet, or in-person in Mumbai.</p>
+    <div class="faq-list reveal">
+      <details open>
+        <summary>How can I get started?</summary>
+        <p class="answer">The best way to start is by booking a free 15-minute intro call with me. It's a call where we get to know each other, talk about what you're looking for, and see if we're a good fit.</p>
+      </details>
+      <details>
+        <summary>What areas of concern do you work with?</summary>
+        <p class="answer">I work with individuals navigating anxiety, stress, depression, self-worth, burnout, gender identity, relationship challenges, grief, losing a loved one, and physical, sexual &amp; emotional abuse. My practice is queer-affirmative, caste, culture, and religion-sensitive.</p>
+      </details>
+      <details>
+        <summary>What is your approach to therapy?</summary>
+        <p class="answer">My approach to therapy is collaborative and client-centered. I draw from Narrative Therapy, Internal Family Systems, Parts Work, CBT &amp; ACT to create a process that is personal and meaningful for you.</p>
+      </details>
+      <details>
+        <summary>Do you offer online or in-person sessions?</summary>
+        <p class="answer">I offer both online and offline sessions. Online sessions are conducted via Google Meet. Offline sessions are currently available only in Mumbai; the address will be shared upon booking confirmation.</p>
+      </details>
+      <details>
+        <summary>Do I need to have a big problem to come to therapy?</summary>
+        <p class="answer">Not at all! You don't have to be going through a crisis or disorder to come. Therapy can help with understanding yourself better, growing as a person, or simply having a space to be heard.</p>
+      </details>
+      <details>
+        <summary>How long does therapy take?</summary>
+        <p class="answer">The duration of therapy is different for everyone. Some people find value in short-term work focused on a specific concern, while others prefer longer-term exploration. We'll figure out what feels right for you together.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- GET STARTED -->
-<section class="get-started" id="contact">
-  <div class="get-started-inner">
-    <div class="gs-photo">
-      <img src="https://ridhimakushal.com/_assets/media/8561ecfc4c5513b51342bc689d626427.png" alt="Therapy illustration">
-    </div>
-    <div class="gs-content">
-      <div class="section-eyebrow">Get Started</div>
+<!-- CONTACT -->
+<section class="section contact on-moss" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
       <h2>Ready to begin your <em>healing journey?</em></h2>
-      <p class="body-p">A free 15-minute intro call — no pressure, no commitments. Just a gentle conversation to see if we're the right fit.</p>
-      <div class="gs-buttons">
-        <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" class="gs-btn gs-btn-primary">
-          <img src="https://ridhimakushal.com/_assets/media/3a6f3bcd2b1115b6aab98bb4261c8e48.png" alt="" class="gs-btn-img">
-          <div class="gs-btn-label"><span>Reserve Your</span><strong>Intro Call</strong></div>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="https://wa.me/7304870384" target="_blank" class="gs-btn gs-btn-secondary">
-          <img src="https://ridhimakushal.com/_assets/media/02acd640153bc2192ab161b1c7f3a21e.png" alt="" class="gs-btn-img">
-          <div class="gs-btn-label"><span>Drop a</span><strong>Text</strong></div>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+      <p>A free 15-minute intro call — no pressure, no commitments. Just a gentle conversation to see if we're the right fit.</p>
+      <div class="contact-actions">
+        <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener" class="btn btn-light">Reserve Your Intro Call</a>
+        <a href="https://wa.me/7304870384" target="_blank" rel="noopener" class="btn btn-ghost">Drop a Text</a>
       </div>
+    </div>
+    <div class="contact-art reveal">
+      <img src="https://ridhimakushal.com/_assets/media/8561ecfc4c5513b51342bc689d626427.png" alt="Therapy illustration" loading="lazy">
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
+</main>
+
 <footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-logo">
-        <img src="https://ridhimakushal.com/_assets/media/50b0a53997e50c9d7db40dd2832f7ec8.png" alt="Therapy Services by Ridhima Kushal">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-logo"><img src="https://ridhimakushal.com/_assets/media/50b0a53997e50c9d7db40dd2832f7ec8.png" alt="Therapy Services by Ridhima Kushal"></span>
+        <p class="foot-tag">A safe, inclusive space for growth, healing, and navigating life's complexities — online and in Mumbai.</p>
+        <ul class="foot-social">
+          <li><a class="icon-link" href="https://www.instagram.com/vulnerablewithridhima/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/ridhima-k-279434166" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+          <li><a class="icon-link" href="mailto:ridhimakushaltherapy@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a></li>
+          <li><a class="icon-link" href="https://wa.me/7304870384" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a></li>
+        </ul>
       </div>
-      <p class="footer-tagline">A safe, inclusive space for growth, healing, and navigating life's complexities — online and in Mumbai.</p>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/vulnerablewithridhima/" target="_blank" title="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/ridhima-k-279434166" target="_blank" title="LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="mailto:ridhimakushaltherapy@gmail.com" title="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        </a>
-        <a href="https://wa.me/7304870384" target="_blank" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        </a>
+      <div>
+        <div class="foot-title">Navigate</div>
+        <ul class="foot-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#areas">Areas of Concern</a></li>
+          <li><a href="#testimonials">Client Feedback</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Book Intro Call</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-title">Approach</div>
+        <ul class="foot-links">
+          <li>Narrative Therapy</li>
+          <li>Internal Family Systems</li>
+          <li>CBT &amp; ACT</li>
+          <li>Trauma-informed</li>
+          <li>Queer-affirmative</li>
+        </ul>
       </div>
     </div>
-    <div>
-      <div class="footer-col-title">Navigate</div>
-      <ul class="footer-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#areas">Areas of Concern</a></li>
-        <li><a href="#testimonials">Client Feedback</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Book Intro Call</a></li>
-      </ul>
+    <div class="foot-bottom">
+      <span>© 2025 Ridhima Kushal · All rights reserved</span>
+      <a href="https://ridhimakushal.com">ridhimakushal.com</a>
     </div>
-    <div>
-      <div class="footer-col-title">Approach</div>
-      <ul class="footer-links">
-        <li><a href="#">Narrative Therapy</a></li>
-        <li><a href="#">Internal Family Systems</a></li>
-        <li><a href="#">CBT &amp; ACT</a></li>
-        <li><a href="#">Trauma-informed</a></li>
-        <li><a href="#">Queer-affirmative</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 Ridhima Kushal · All rights reserved</span>
-    <a href="https://ridhimakushal.com" style="color:rgba(255,255,255,0.25);text-decoration:none;">ridhimakushal.com</a>
   </div>
 </footer>
 
+<div class="book-bar">
+  <a href="https://calendly.com/ridhimakushaltherapy/getting-to-know-you-welcome-call" target="_blank" rel="noopener" class="btn btn-primary">Reserve Your Intro Call</a>
+</div>
+
 <script>
-// ── Custom cursor ──
-const cur = document.getElementById('cur');
-const curRing = document.getElementById('curRing');
-let mx = 0, my = 0, rx = 0, ry = 0;
-document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-function animCursor() {
-  cur.style.left = mx + 'px'; cur.style.top = my + 'px';
-  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-  curRing.style.left = rx + 'px'; curRing.style.top = ry + 'px';
-  requestAnimationFrame(animCursor);
-}
-animCursor();
-document.querySelectorAll('a,button,[onclick]').forEach(el => {
-  el.addEventListener('mouseenter', () => { cur.classList.add('hover'); curRing.classList.add('hover'); });
-  el.addEventListener('mouseleave', () => { cur.classList.remove('hover'); curRing.classList.remove('hover'); });
-});
+(function () {
+  // mobile menu
+  var btn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setMenu(false); btn.focus(); } });
 
-// ── Nav scroll ──
-window.addEventListener('scroll', () => {
-  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
-});
-
-// ── Parallax ──
-window.addEventListener('mousemove', e => {
-  const x = (e.clientX / window.innerWidth - 0.5) * 20;
-  const y = (e.clientY / window.innerHeight - 0.5) * 20;
-  document.querySelectorAll('.parallax-slow').forEach(el => {
-    el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+  // one-at-a-time FAQ, native details keeps keyboard and screen reader behavior
+  var items = document.querySelectorAll('.faq-list details');
+  items.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) items.forEach(function (o) { if (o !== d) o.open = false; });
+    });
   });
-  document.querySelectorAll('.parallax-fast').forEach(el => {
-    el.style.transform = `translate(${x * 0.6}px, ${y * 0.6}px)`;
-  });
-});
 
-// ── Scroll reveal ──
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); revealObs.unobserve(e.target); } });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
-
-// ── FAQ ──
-function toggleFaq(el) {
-  const item = el.parentElement;
-  const wasOpen = item.classList.contains('open');
-  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-  if (!wasOpen) item.classList.add('open');
-}
-
-// ── Mobile menu ──
-function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
+  // quiet reveal on scroll; content is visible by default without JS
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+  els.forEach(function (el) { io.observe(el); });
+})();
 </script>
 </body>
 </html>
